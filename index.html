@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bank Web App</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="loginBox" class="box">
+        <h2>🏦 Bank Login</h2>
+
+        <input id="user" placeholder="Username">
+        <input id="pass" type="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p>Hint: admin / 1234</p>
+    </div>
+
+<!-- ATM FULL SCREEN -->
+<div id="atmScreen" class="atm hidden">
+
+    <h1>🏧 ATM MACHINE</h1>
+
+    <!-- CARD SCREEN -->
+    <div id="atmCard">
+        <h3>Insert Your Card</h3>
+        <button onclick="insertCard()">💳 Insert Card</button>
+    </div>
+
+    <!-- PIN SCREEN -->
+    <div id="atmPinBox" class="hidden">
+        <h3>Enter PIN</h3>
+        <input type="password" id="atmPin" placeholder="Enter 4-digit PIN">
+        <button onclick="checkATMpin()">Submit</button>
+    </div>
+
+    <!-- MENU -->
+    <div id="atmMenu" class="hidden">
+        <h3>Welcome</h3>
+
+        <p>Balance: ₹ <span id="atmBalance"></span></p>
+
+        <button onclick="showATMBalance()">Check Balance</button>
+        <button onclick="closeATM()">Exit ATM</button>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT FILE -->
+<script src="app.js"></script>
+
+</body>
+</html>
