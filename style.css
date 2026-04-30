@@ -1,57 +1,74 @@
+/* GLOBAL */
 body{
     margin:0;
-    font-family:Arial;
-    color:white;
+    font-family:Arial, sans-serif;
     background: linear-gradient(135deg, #0b0b10, #1a002b, #0b0b10);
+    color:white;
+    text-align:center;
 }
 
 .container{
-    text-align:center;
     padding:40px;
 }
 
+/* LOGIN BOX */
 .box{
     width:300px;
     margin:auto;
     padding:20px;
     background:#141420;
-    border-radius:10px;
+    border-radius:12px;
     box-shadow:0 0 20px #a855f7;
 }
 
-input{
-    width:90%;
-    padding:10px;
-    margin:10px 0;
-    border:none;
-    border-radius:6px;
-    background:#1f1f2e;
-    color:white;
+/* DASHBOARD MOBILE WIDTH */
+#dashboard{
+    max-width:420px;
+    margin:auto;
+    padding:15px;
 }
 
-button{
-    padding:10px;
-    margin:5px;
-    border:none;
-    border-radius:6px;
-    background:#a855f7;
-    color:white;
-    cursor:pointer;
-}
-
+/* CARDS */
 .card{
     background:#141420;
     padding:15px;
     margin:10px auto;
     width:300px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(168,85,247,0.4);
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#1f1f2e;
+    color:white;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
     border-radius:10px;
-    box-shadow:0 0 10px #a855f7;
+    background:#a855f7;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
 }
 
-.hidden{
-    display:none;
+button:hover{
+    background:#7c3aed;
+    transform:scale(1.03);
 }
 
+/* TRANSACTION HISTORY */
 #history{
     width:300px;
     margin:auto;
@@ -63,81 +80,27 @@ button{
     padding:8px;
     border-left:3px solid #a855f7;
 }
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0a0a0a;
-    color: white;
+
+/* HIDDEN ELEMENT */
+.hidden{
+    display:none;
 }
 
-/* MOBILE CONTAINER */
-#dashboard {
-    max-width: 420px;
-    margin: auto;
-    padding: 15px;
-}
-
-/* CARDS */
-.card {
-    background: #1a1a1a;
-    padding: 15px;
-    margin: 10px 0;
-    border-radius: 12px;
-    box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
-}
-
-/* BUTTONS */
-button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border: none;
-    border-radius: 10px;
-    background: #a855f7;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #7c3aed;
-}
-
-/* INPUT */
-input {
-    width: 100%;
-    padding: 10px;
-    border-radius: 8px;
-    border: none;
-    margin-top: 5px;
-}
-
-/* HEADER STYLE */
-h1 {
-    text-align: center;
-    color: #a855f7;
-}
+/* ATM FULLSCREEN */
 .atm{
-    position: fixed;
+    position:fixed;
     top:0;
     left:0;
     width:100%;
     height:100%;
     background: radial-gradient(circle at center, #1a002b, #000);
     color:#a855f7;
-    text-align:center;
     padding-top:60px;
     z-index:999;
-    animation: fadeIn 0.6s ease;
+    animation:fadeIn 0.6s ease;
 }
 
-/* smooth screen animation */
-@keyframes fadeIn{
-    from{opacity:0; transform:scale(1.1);}
-    to{opacity:1; transform:scale(1);}
-}
-
-/* ATM CARD ANIMATION */
+/* ATM BOX */
 #atmCard, #atmPinBox, #atmMenu{
     background:#141420;
     width:300px;
@@ -145,21 +108,16 @@ h1 {
     padding:20px;
     border-radius:12px;
     box-shadow:0 0 25px #a855f7;
-    animation: slideUp 0.5s ease;
+    animation:slideUp 0.5s ease;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(1.1);}
+    to{opacity:1; transform:scale(1);}
 }
 
 @keyframes slideUp{
     from{transform:translateY(40px); opacity:0;}
     to{transform:translateY(0); opacity:1;}
-}
-
-/* glowing ATM button effect */
-.atm button{
-    background:#a855f7;
-    transition:0.3s;
-}
-
-.atm button:hover{
-    transform:scale(1.05);
-    box-shadow:0 0 15px #a855f7;
 }

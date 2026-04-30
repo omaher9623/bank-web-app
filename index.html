@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <title>Bank Web App</title>
+
 <link rel="stylesheet" href="style.css">
+
+<!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 </head>
 
 <body>
@@ -15,46 +22,61 @@
     <div id="loginBox" class="box">
         <h2>🏦 Bank Login</h2>
 
-        <input id="user" placeholder="Username">
+        <input id="user" placeholder="Email">
         <input id="pass" type="password" placeholder="Password">
 
         <button onclick="login()">Login</button>
-
-        <p>Hint: admin / 1234</p>
+        <p>Hint: create user in Firebase</p>
     </div>
 
-<!-- ATM FULL SCREEN -->
-<div id="atmScreen" class="atm hidden">
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="hidden">
 
-    <h1>🏧 ATM MACHINE</h1>
+        <h1>💳 Bank Dashboard</h1>
 
-    <!-- CARD SCREEN -->
-    <div id="atmCard">
-        <h3>Insert Your Card</h3>
-        <button onclick="insertCard()">💳 Insert Card</button>
+        <div>
+            <h3>Balance: ₹ <span id="balance">5000</span></h3>
+        </div>
+
+        <input id="amount" placeholder="Enter amount">
+
+        <button onclick="deposit()">Deposit</button>
+        <button onclick="withdraw()">Withdraw</button>
+        <button onclick="openATM()">ATM</button>
+
+        <h3>Chart</h3>
+        <canvas id="myChart"></canvas>
+
+        <h3>History</h3>
+        <div id="history"></div>
+
+        <button onclick="logout()">Logout</button>
     </div>
 
-    <!-- PIN SCREEN -->
-    <div id="atmPinBox" class="hidden">
-        <h3>Enter PIN</h3>
-        <input type="password" id="atmPin" placeholder="Enter 4-digit PIN">
-        <button onclick="checkATMpin()">Submit</button>
-    </div>
+    <!-- ATM -->
+    <div id="atmScreen" class="atm hidden">
 
-    <!-- MENU -->
-    <div id="atmMenu" class="hidden">
-        <h3>Welcome</h3>
+        <h2>ATM MACHINE</h2>
 
-        <p>Balance: ₹ <span id="atmBalance"></span></p>
+        <div id="atmCard">
+            <button onclick="insertCard()">Insert Card</button>
+        </div>
 
-        <button onclick="showATMBalance()">Check Balance</button>
-        <button onclick="closeATM()">Exit ATM</button>
+        <div id="atmPinBox" class="hidden">
+            <input type="password" id="atmPin" placeholder="PIN">
+            <button onclick="checkATMpin()">Submit</button>
+        </div>
+
+        <div id="atmMenu" class="hidden">
+            <p>Balance: ₹ <span id="atmBalance"></span></p>
+            <button onclick="showATMBalance()">Check Balance</button>
+            <button onclick="closeATM()">Exit</button>
+        </div>
+
     </div>
 
 </div>
 
-<!-- JAVASCRIPT FILE -->
 <script src="app.js"></script>
-
 </body>
 </html>

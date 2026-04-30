@@ -1,60 +1,63 @@
-let users = {
-    om: { password: "1234", balance: 5000, history: [] },
-    ravi: { password: "1111", balance: 8000, history: [] }
+// ================= FIREBASE (FINAL WORKING CONFIG) =================
+const firebaseConfig = {
+  apiKey: "AIzaSyAZdOyDvMhtKprkHg7R03gohSLjP3glVH4",
+  authDomain: "bank-web-app-44771.firebaseapp.com",
+  projectId: "bank-web-app-44771",
+  storageBucket: "bank-web-app-44771.appspot.com",
+  messagingSenderId: "527801763479",
+  appId: "1:527801763479:web:985681fc76cc1f133dcbd2"
 };
 
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// ================= APP STATE =================
 let currentUser = null;
+let balance = 5000;
+let history = [];
+let chart;
 
-/* ---------------- LOGIN ---------------- */
+// ================= LOGIN =================
 function login(){
-    let u = document.getElementById("user").value;
-    let p = document.getElementById("pass").value;
+    let email = document.getElementById("user").value;
+    let password = document.getElementById("pass").value;
 
-    if(users[u] && users[u].password === p){
-        currentUser = u;
-
+    auth.signInWithEmailAndPassword(email, password)
+    .then((userCredential) => {
+        currentUser = userCredential.user.email;
         document.getElementById("loginBox").style.display = "none";
         document.getElementById("dashboard").style.display = "block";
-
         update();
         loadHistory();
         updateChart();
-    } else {
-        alert("Wrong username or password ❌");
-    }
+        alert("Login Success ✅");
+    })
+    .catch(err => alert("Login Failed ❌ " + err.message));
 }
 
-/* ---------------- UPDATE BALANCE ---------------- */
+// ================= UPDATE =================
 function update(){
-    document.getElementById("balance").innerText = users[currentUser].balance;
+    document.getElementById("balance").innerText = balance;
 }
 
-/* ---------------- DEPOSIT ---------------- */
+// ================= DEPOSIT =================
 function deposit(){
     let amt = Number(document.getElementById("amount").value);
-
     if(amt > 0){
-        users[currentUser].balance += amt;
-        users[currentUser].history.push("Deposited ₹" + amt);
-
-        balanceHistory.push(users[currentUser].balance);
-
+        balance += amt;
+        history.push("Deposited ₹" + amt);
         update();
         loadHistory();
         updateChart();
     }
 }
 
-/* ---------------- WITHDRAW ---------------- */
+// ================= WITHDRAW =================
 function withdraw(){
     let amt = Number(document.getElementById("amount").value);
-
-    if(amt > 0 && amt <= users[currentUser].balance){
-        users[currentUser].balance -= amt;
-        users[currentUser].history.push("Withdraw ₹" + amt);
-
-        balanceHistory.push(users[currentUser].balance);
-
+    if(amt > 0 && amt <= balance){
+        balance -= amt;
+        history.push("Withdraw ₹" + amt);
         update();
         loadHistory();
         updateChart();
@@ -63,12 +66,11 @@ function withdraw(){
     }
 }
 
-/* ---------------- HISTORY ---------------- */
+// ================= HISTORY =================
 function loadHistory(){
     let box = document.getElementById("history");
     box.innerHTML = "";
-
-    users[currentUser].history.forEach(item => {
+    history.forEach(item => {
         let div = document.createElement("div");
         div.className = "tx";
         div.innerText = item;
@@ -76,76 +78,42 @@ function loadHistory(){
     });
 }
 
-/* ---------------- LOGOUT ---------------- */
+// ================= LOGOUT =================
 function logout(){
     currentUser = null;
-
     document.getElementById("loginBox").style.display = "block";
     document.getElementById("dashboard").style.display = "none";
 }
 
-/* ---------------- ATM FUNCTIONS ---------------- */
-function openATM(){
-    document.getElementById("atmScreen").style.display = "block";
-}
-
+// ================= ATM =================
+function openATM(){ document.getElementById("atmScreen").style.display = "block"; }
 function insertCard(){
-    document.getElementById("atmCard").style.opacity = "0";
-
-    setTimeout(() => {
-        document.getElementById("atmCard").style.display = "none";
-        document.getElementById("atmPinBox").style.display = "block";
-    }, 300);
+    document.getElementById("atmCard").style.display = "none";
+    document.getElementById("atmPinBox").style.display = "block";
 }
-
 function checkATMpin(){
     let pin = document.getElementById("atmPin").value;
-
     if(pin === "1234"){
-        document.getElementById("atmPinBox").style.opacity = "0";
-
-        setTimeout(() => {
-            document.getElementById("atmPinBox").style.display = "none";
-            document.getElementById("atmMenu").style.display = "block";
-        }, 300);
-
-    } else {
-        alert("Wrong PIN ❌");
-    }
+        document.getElementById("atmPinBox").style.display = "none";
+        document.getElementById("atmMenu").style.display = "block";
+    } else alert("Wrong PIN ❌");
 }
+function showATMBalance(){ document.getElementById("atmBalance").innerText = balance; }
+function closeATM(){ document.getElementById("atmScreen").style.display = "none"; }
 
-function showATMBalance(){
-    document.getElementById("atmBalance").innerText = users[currentUser].balance;
-}
-
-function closeATM(){
-    document.getElementById("atmScreen").style.display = "none";
-
-    document.getElementById("atmCard").style.display = "block";
-    document.getElementById("atmPinBox").style.display = "none";
-    document.getElementById("atmMenu").style.display = "none";
-}
-
-/* ---------------- GRAPH ---------------- */
-let chart;
-let balanceHistory = [5000];
-
+// ================= GRAPH =================
 function updateChart(){
     let ctx = document.getElementById("myChart").getContext("2d");
-
-    if(chart){
-        chart.destroy();
-    }
+    if(chart) chart.destroy();
 
     chart = new Chart(ctx, {
         type: "line",
         data: {
-            labels: balanceHistory.map((_, i) => i + 1),
+            labels: history.map((_, i) => i + 1),
             datasets: [{
                 label: "Balance",
-                data: balanceHistory,
+                data: history.map(() => balance),
                 borderColor: "#a855f7",
-                fill: false,
                 tension: 0.3
             }]
         }
